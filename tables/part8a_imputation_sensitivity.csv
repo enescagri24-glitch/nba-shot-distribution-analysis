@@ -1,0 +1,14 @@
+item,value
+eligible cells (1942 rows x 6 M1 variables),11652.0
+masked cells in these 6 variables (seed-411 mask),563.0
+masked fraction (%),4.831788534157226
+pooled RMSE M1-COMPLETE,11.293808969249007
+pooled RMSE M1-IMP,11.297701964096126
+pooled MAE M1-COMPLETE,9.003354391151618
+pooled MAE M1-IMP,9.007911125323085
+pooled R2 M1-COMPLETE,0.08927368074196917
+pooled R2 M1-IMP,0.08864571475822913
+RMSE difference (IMP - COMPLETE),0.0038929948471189135
+relative RMSE change (%),0.034470167307759786
+max |OOF prediction difference| IMP vs COMPLETE,2.0275462337191925
+mean |OOF prediction difference| IMP vs COMPLETE,0.16060665210749275

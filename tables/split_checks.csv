@@ -1,0 +1,10 @@
+check,status,detail
+all 2428 eligible team-games assigned exactly once,PASS,rows 2428
+train/test game_id intersection = 0,PASS,intersection 0
+both team rows of every game are in the same split,PASS,"games with 2 rows: 1214, games split across sets: 0"
+game_id kept as 10-character strings with leading zeros,PASS,example 0022500007
+eligible rows in split file = eligible rows in analysis dataset (same keys),PASS,
+counts (team-games),PASS,"train 1942 (80.0%), test 486 (20.0%)"
+counts (games),PASS,"train 971, test 243, total 1214"
+all 30 teams appear in both train and test,PASS,"team-games per team: train 58-71, test 10-23"
+seed / method,PASS,numpy RandomState(411).permutation of sorted game_id strings; first 971 games = train

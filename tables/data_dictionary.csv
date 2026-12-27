@@ -1,0 +1,70 @@
+variable,tables,description,data_type,unit,source,raw_or_derived,missing_value_meaning
+game_id,"G,T,P,A",NBA game identifier; '002' prefix = regular season; last 5 digits = game sequence,str,text id,NBA Stats leaguegamelog (renamed),Raw,No missing values
+season,"G,T,P",Season label,str,text,Derived (scripts/02_build_tables.py),Derived,No missing values
+game_date,"G,T,P,A",Game date (as given by source; ET calendar date),str,YYYY-MM-DD,NBA Stats leaguegamelog (renamed),Raw,No missing values
+home_team_id,G,Team ID in the home slot (arbitrary lower team_id if home_away_determined = 0),int64,int id,Derived (scripts/02_build_tables.py),Derived,No missing values
+home_team_abbr,G,Home-slot team abbreviation,str,text,Derived (scripts/02_build_tables.py),Derived,No missing values
+home_team_name,G,Home-slot team name,str,text,Derived (scripts/02_build_tables.py),Derived,No missing values
+away_team_id,G,Team ID in the away slot,int64,int id,Derived (scripts/02_build_tables.py),Derived,No missing values
+away_team_abbr,G,Away-slot team abbreviation,str,text,Derived (scripts/02_build_tables.py),Derived,No missing values
+away_team_name,G,Away-slot team name,str,text,Derived (scripts/02_build_tables.py),Derived,No missing values
+home_pts,G,Points of the home-slot team,int64,points,Derived (scripts/02_build_tables.py),Derived,No missing values
+away_pts,G,Points of the away-slot team,int64,points,Derived (scripts/02_build_tables.py),Derived,No missing values
+home_win_loss,G,W/L of the home-slot team,str,category W/L,Derived (scripts/02_build_tables.py),Derived,No missing values
+ot_periods,"G,T,P,A",Number of overtime periods = (team minutes - 240) / 25,float64,periods,Derived (scripts/02_build_tables.py),Derived,No missing values
+is_overtime,"G,T,P,A",1 if the game went to overtime,int64,0/1 flag,Derived (scripts/02_build_tables.py),Derived,No missing values
+team_minutes,G,Team minutes of the home-slot row (240 + 25*ot_periods),int64,minutes,Derived (scripts/02_build_tables.py),Derived,No missing values
+home_away_determined,"G,T,A","1 if a home team could be identified, 0 for the 5 undetermined games",int64,0/1 flag,Derived (scripts/02_build_tables.py),Derived,No missing values
+season_type,G,Season phase (constant here),str,category,Derived (scripts/02_build_tables.py),Derived,No missing values
+game_type_prefix,G,First 3 characters of game_id ('002' = regular season),int64,text,Derived (scripts/02_build_tables.py),Derived,No missing values
+season_id,"T,P",NBA season code (22025 = regular season starting 2025),int64,text/int code,NBA Stats leaguegamelog (renamed),Raw,No missing values
+team_id,"T,P,A",NBA team identifier,int64,int id,NBA Stats leaguegamelog (renamed),Raw,No missing values
+team_abbr,"T,P,A",Team abbreviation,str,text,NBA Stats leaguegamelog (renamed),Raw,No missing values
+team_name,"T,P",Team full name,str,text,NBA Stats leaguegamelog (renamed),Raw,No missing values
+matchup,"T,P","Source matchup string: 'TEAM vs. OPP' = home, 'TEAM @ OPP' = away",str,text,NBA Stats leaguegamelog (renamed),Raw,No missing values
+win_loss,"T,P",Result for the player's/team's side (W/L),str,category W/L,NBA Stats leaguegamelog (renamed),Raw,No missing values
+minutes,"T,P",Minutes played. Player: integer-rounded minutes. Team: total player-minutes (240 + 25 per OT period),int64,minutes,NBA Stats leaguegamelog (renamed),Raw,"0 = played < 1 minute (rounded), not necessarily DNP; DNP players have no row"
+fgm,"T,P",Field goals made,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+fga,"T,P,A",Field goals attempted,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+fg_pct,"T,P",Field goal percentage (fgm/fga),float64,proportion 0-1,NBA Stats leaguegamelog (renamed),Raw,Undefined ratio: missing exactly when attempts == 0 (not a true zero)
+fg3m,"T,P",Three-pointers made (source name FG3M; '3PM'),int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+fg3a,"T,P,A",Three-pointers attempted ('3PA'),int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+fg3_pct,"T,P",Three-point percentage,float64,proportion 0-1,NBA Stats leaguegamelog (renamed),Raw,Undefined ratio: missing exactly when attempts == 0 (not a true zero)
+ftm,"T,P",Free throws made,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+fta,"T,P,A",Free throws attempted,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+ft_pct,"T,P",Free throw percentage,float64,proportion 0-1,NBA Stats leaguegamelog (renamed),Raw,Undefined ratio: missing exactly when attempts == 0 (not a true zero)
+oreb,"T,P,A",Offensive rebounds,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+dreb,"T,P,A",Defensive rebounds,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+reb,"T,P","Total rebounds (= oreb + dreb, verified)",int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+ast,"T,P,A",Assists (box-score assists),int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+stl,"T,P",Steals,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+blk,"T,P",Blocks,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+tov,"T,P,A",Turnovers (team value >= sum of player values; see quality report 4.1b),int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+pf,"T,P",Personal fouls,int64,count,NBA Stats leaguegamelog (renamed),Raw,No missing values
+pts,"T,P,A",Points,int64,points,NBA Stats leaguegamelog (renamed),Raw,No missing values
+plus_minus,"T,P","Plus/minus (team: pts - opponent_pts, verified; player: team margin while on court)",int64,points,NBA Stats leaguegamelog (renamed),Raw,No missing values
+video_available,"T,P","NBA.com video-availability flag (administrative, not performance)",int64,0/1 flag,NBA Stats leaguegamelog (renamed),Raw,No missing values
+home_away,"T,P,A",Home / Away / Undetermined (5 games where both teams are listed with '@'),str,category,Derived (scripts/02_build_tables.py),Derived,'Undetermined' = venue role not recoverable from source (not guessed)
+opponent_id,"T,P,A",Team ID of the opponent in the same game,int64,int id,Derived (scripts/02_build_tables.py),Derived,No missing values
+opponent_abbr,"T,P,A",Opponent abbreviation,str,text,Derived (scripts/02_build_tables.py),Derived,No missing values
+opponent_name,T,Opponent full name,str,text,Derived (scripts/02_build_tables.py),Derived,No missing values
+opponent_pts,"T,A",Points scored by the opponent in the same game,int64,points,Derived (scripts/02_build_tables.py),Derived,No missing values
+player_id,P,NBA player identifier,int64,int id,NBA Stats leaguegamelog (renamed),Raw,No missing values
+player_name,P,Player name (as spelled by NBA Stats),str,text,NBA Stats leaguegamelog (renamed),Raw,No missing values
+fantasy_pts,P,NBA.com fantasy points (source-defined formula; of little statistical interest),float64,points,NBA Stats leaguegamelog (renamed),Raw,No missing values
+model_eligible,A,1 if neither team of the game has an undefined rest_days / opponent_rest_days (both team rows of a game get the same value); 0 for the 16 games containing a season opener,int64,0/1 flag,Derived (scripts/09_build_analysis_dataset.py),Derived,No missing values
+opponent_dreb,A,Defensive rebounds of the opponent in the same game (needed for offensive_rebound_rate),int64,count,Derived (scripts/09_build_analysis_dataset.py),Derived,No missing values
+est_possessions,A,"Estimated possessions = fga - oreb + tov + 0.44 * fta (team-level columns; course-project proxy, not an official NBA figure)",float64,possessions,Derived (scripts/09_build_analysis_dataset.py),Derived,Undefined only if the denominator is 0 (never happens in this data)
+est_ortg,A,Estimated Offensive Rating = 100 * pts / est_possessions (NOT the official NBA Offensive Rating),float64,points per 100 est. possessions,Derived (scripts/09_build_analysis_dataset.py),Derived,Undefined only if the denominator is 0 (never happens in this data)
+hhi,A,Herfindahl-Hirschman index of the team's FGA shares across its players in the game = sum_i (fga_i / team_fga)^2,float64,"index, range [1/k, 1]",Derived (scripts/09_build_analysis_dataset.py),Derived,Undefined only if the denominator is 0 (never happens in this data)
+mean_team_hhi,A,Equal-weight mean of the team's game-level HHI over all 82 games (full season; RETROSPECTIVE descriptive use only),float64,index,Derived (scripts/09_build_analysis_dataset.py),Derived,No missing values
+hhi_deviation,A,hhi - mean_team_hhi (full-season centering; retrospective descriptive only; prediction stages must use training-only centering),float64,index difference,Derived (scripts/09_build_analysis_dataset.py),Derived,No missing values
+top1_fga_share,A,Largest individual FGA share in the team-game = max_i (fga_i / team_fga),float64,proportion 0-1,Derived (scripts/09_build_analysis_dataset.py),Derived,Undefined only if the denominator is 0 (never happens in this data)
+top2_fga_share,A,Sum of the two largest individual FGA shares,float64,proportion 0-1,Derived (scripts/09_build_analysis_dataset.py),Derived,Undefined only if the denominator is 0 (never happens in this data)
+n_shooters,A,Number of players with fga > 0 in the team-game,int64,count,Derived (scripts/09_build_analysis_dataset.py),Derived,No missing values
+active_players,A,Number of player rows of the team in the game log (includes players with rounded minutes = 0; DNP players have no row),int64,count,Derived (scripts/09_build_analysis_dataset.py),Derived,No missing values
+three_point_attempt_rate,A,fg3a / fga (team level),float64,proportion 0-1,Derived (scripts/09_build_analysis_dataset.py),Derived,Undefined only if the denominator is 0 (never happens in this data)
+assist_per_fga,A,ast / fga (team level; box-score assists),float64,ratio,Derived (scripts/09_build_analysis_dataset.py),Derived,Undefined only if the denominator is 0 (never happens in this data)
+offensive_rebound_rate,A,oreb / (oreb + opponent_dreb),float64,proportion 0-1,Derived (scripts/09_build_analysis_dataset.py),Derived,Undefined only if the denominator is 0 (never happens in this data)
+rest_days,A,Calendar days since the team's previous game minus 1 (back-to-back = 0),float64,days,Derived (scripts/09_build_analysis_dataset.py),Derived,Empty for the team's first game of the season (no previous game in the data); not imputed
+opponent_rest_days,A,rest_days of the opponent in the same game,float64,days,Derived (scripts/09_build_analysis_dataset.py),Derived,Empty when the opponent plays its season opener; not imputed

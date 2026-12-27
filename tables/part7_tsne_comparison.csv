@@ -1,0 +1,6 @@
+method,perplexity,random_state,reference,kl_divergence,n_iter,trustworthiness_k10,share_of_10NN_with_same_n_shooters,chance_share_same_n_shooters,note
+t-SNE,10.0,411.0,False,0.7171719074249268,999.0,0.9974972622881632,0.9730175077239959,0.22228403304480818,
+t-SNE,30.0,411.0,True,0.6155611276626587,999.0,0.9975670248255736,0.9669927909371782,0.22228403304480818,
+t-SNE,50.0,411.0,False,0.565503716468811,999.0,0.997268916940616,0.9641091658084449,0.22228403304480818,
+t-SNE (stability seed),30.0,412.0,False,0.6155611276626587,999.0,0.9975670248255736,0.9669927909371782,0.22228403304480818,"embedding identical to seed 411 (max |diff| = 0.0e+00): with init='pca' the optimisation is deterministic here, so this check is uninformative about seed sensitivity; a random-init run was not pre-specified and not run"
+"PCA (PC1, PC2)",,,False,,,0.9882648720498933,0.9532955715756951,0.22228403304480818,

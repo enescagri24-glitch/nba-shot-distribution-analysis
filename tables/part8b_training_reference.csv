@@ -1,0 +1,5 @@
+item,value
+training mean of est_ortg (1942 rows),112.82642467266068
+training rows,1942
+test rows,486
+SHA-256 of part8b_test_predictions.csv,fc681bc3b8a01facef1e25d48b490a4b491d6b0728ae83d0e6aa21e2f985ae63

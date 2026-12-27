@@ -1,0 +1,14 @@
+quantity,value
+observed Delta RMSE (M0 - M1),0.0022161691740389955
+bootstrap mean,0.0017161693796465293
+bootstrap SD,0.04123261158043328
+95% percentile interval: lower (2.5%),-0.07878351711815257
+95% percentile interval: upper (97.5%),0.08391155489168631
+finite replicates,10000
+replicates (B),10000
+seed (numpy default_rng),411
+games resampled per replicate,243
+rows per replicate,486.0
+interval includes 0,True
+interval includes 0.10,False
+upper limit below 0.10,True

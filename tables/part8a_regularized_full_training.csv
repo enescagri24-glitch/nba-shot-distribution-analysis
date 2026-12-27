@@ -1,0 +1,4 @@
+model,alpha,l1_ratio,cv_rmse,at_grid_boundary,n_columns,n_zero,n_zero_team,n_zero_opponent,n_zero_numeric,l2_numeric_std_ratio_to_ols,convergence_warnings
+M4,316.22776601683796,,11.242593291434037,False,71,0,0,0,0,0.29059679380151415,0
+M5,0.1,,11.253434002319144,False,71,14,3,7,2,0.2999014365202424,0
+M6,0.31622776601683794,0.1,11.23459468166709,False,71,2,1,1,0,0.23713808070190756,0

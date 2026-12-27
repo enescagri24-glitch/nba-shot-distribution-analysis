@@ -1,0 +1,5 @@
+component,retained,pearson_with_est_ortg,spearman_with_est_ortg,note
+PC1,True,0.03519151272962624,0.026523960186724677,"exploratory, same training data, no test"
+PC2,True,0.11023922400311036,0.09985184527401358,"exploratory, same training data, no test"
+PC3,False,-0.07041714301529862,-0.09465366304669241,"exploratory, same training data, no test"
+PC4,False,0.025534125830765895,0.02806420416936193,"exploratory, same training data, no test"

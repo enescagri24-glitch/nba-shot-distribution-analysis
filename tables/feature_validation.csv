@@ -1,0 +1,23 @@
+check,status,detail
+V01 player FGA shares sum to 1 per team-game,PASS,max |sum - 1| = 1.11e-16 over 2460 team-games
+V02 0 < HHI <= 1,PASS,"HHI range [0.0820, 0.2632]"
+V03 HHI >= 1 / n_shooters,PASS,min(HHI - 1/k) = 3.07e-03
+V04 top1 <= top2 <= 1 (and top1 >= 1/n_shooters),PASS,"top1 [0.1099, 0.4778], top2 [0.2198, 0.6533]"
+V05 n_shooters <= active_players,PASS,max gap n_shooters - active_players = 0
+V06 estimated possessions > 0,PASS,min = 83.72
+V07 estimated ORtg finite for all rows,PASS,non-finite = 0
+V08 team-level mean of hhi_deviation = 0 (full descriptive sample),PASS,max |team mean| = 2.22e-17
+V09 rest_days >= 0 when defined and integer-valued,PASS,"defined 2430, min 0, max 8; undefined rest_days 30, undefined opponent_rest_days 30"
+"V10 unique (game_id, team_id) keys",PASS,duplicates 0
+V11 no row multiplication / loss,PASS,"team_game rows 2460, analysis rows 2460"
+V12 opponent-side matching integrity,PASS,"opponent's opponent_id = own team_id; opponent_pts, opponent_dreb, opponent_rest_days equal the opponent row's values"
+V13 no infinite values in any numeric column,PASS,infinite cells 0
+V14 missing values only in rest_days / opponent_rest_days,PASS,rest_days=30; opponent_rest_days=30
+"V15 rate variables inside [0, 1]",PASS,"three_point_attempt_rate [0.157, 0.724]; offensive_rebound_rate [0.026, 0.588]; top1_fga_share [0.110, 0.478]; top2_fga_share [0.220, 0.653]; hhi [0.082, 0.263]"
+V16 assist_per_fga >= 0 and counts non-negative,PASS,"assist_per_fga [0.122, 0.557]"
+"V17 ORtg recomputes from raw components (same formula, re-evaluated from the saved raw columns)",PASS,max abs difference < 1e-9
+V18 sum of player FGA equals team FGA (denominator of shares),PASS,mismatching team-games 0
+V19 eligibility: excluded games / team-games / eligible rows = 16 / 32 / 2428 (expected),PASS,"excluded games 16, excluded team-games 32, eligible 2428; excluded games with 2 season-opening teams: 14, with 1: 2"
+V20 both team rows of a game share the same model_eligible value,PASS,
+V21 home_away 'Undetermined' kept as its own category (not recoded),PASS,"{'Away': 1225, 'Home': 1225, 'Undetermined': 10}"
+V22 Undetermined rows by model_eligible,INFO,{1: 10}

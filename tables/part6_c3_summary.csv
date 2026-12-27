@@ -1,0 +1,7 @@
+quantity,value
+n team means,30.0
+"Pearson r team-mean HHI vs team-mean ORtg (Part 5, post-EDA)",0.5832018873537675
+Spearman rho (Part 5),0.5617352614015573
+within-team association (C1 beta per +0.01),0.10069337938703204
+SD of team-mean HHI (between),0.009592577877852943
+SD of within-team HHI deviation,0.01968892562782445

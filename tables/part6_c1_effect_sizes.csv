@@ -1,0 +1,9 @@
+quantity,value,ci_low_dyadic,ci_high_dyadic
+ORtg difference per +0.01 HHI deviation (beta),0.10069337938703204,-0.188552609517728,0.3899393682917921
+training SD of HHI deviation (in 0.01 units),1.9688925627824452,,
+ORtg difference per +1 SD of HHI deviation (beta*SD),0.19825444579655857,-0.3712398305726772,0.7677487221657943
+R2 full model,0.162563433467646,,
+"R2 context-only model (same rows, no HHI deviation)",0.16229582110400043,,
+incremental R2 of HHI deviation,0.00026761236364558627,,
+partial R2 of HHI deviation = (SSE_reduced - SSE_full)/SSE_reduced,0.0003194592678268977,,
+residual SD of the full model (ORtg points),11.012838558356105,,

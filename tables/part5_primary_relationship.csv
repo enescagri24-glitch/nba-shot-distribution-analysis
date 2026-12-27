@@ -1,0 +1,22 @@
+quantity,value
+n (training team-games),1942
+pearson_r,-0.00048400392077885474
+spearman_rho,-0.006914703190118536
+linear trend slope (ORtg per 1.00 HHI deviation),-0.2909947811017894
+linear trend: ORtg difference per +0.01 HHI deviation (0.01*slope),-0.002909947811017894
+linear trend intercept,112.82642467266072
+R^2 of the simple descriptive line,2.342597953293039e-07
+hhi_deviation_train SD,0.01968892562782445
+ORtg difference per +1 SD of HHI deviation (slope*SD),-0.005729374603198187
+LOWESS frac / it,0.3 / 3
+"LOWESS fitted range (min, max)","111.49, 123.60"
+hhi_deviation_train vs team-centred est_ortg (Pearson),-0.0005029569061117469
+hhi_deviation_train vs team-centred est_ortg (Spearman),-0.014360774182384085
+"POST-EDA between-team Pearson r (team mean HHI vs team mean ORtg, n = 30 teams)",0.5832018873537675
+"POST-EDA between-team Spearman rho (team means, n = 30)",0.5617352614015573
+n_|dev|>0.05,26
+n_dev<-0.04,29
+n_dev>0.04,44
+team-specific Pearson r: min / median / max,-0.557 / 0.044 / 0.342
+teams with negative / positive Pearson r,13 / 17
+"approx. SE of a single-team r (1/sqrt(n), median n)",0.12403473458920847

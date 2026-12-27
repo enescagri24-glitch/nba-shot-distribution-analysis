@@ -1,0 +1,23 @@
+feature_set,variable,design,r2_on_others,vif
+M1: context + all 4 shot features,rest_days,with team/opponent FE + venue,0.3369647708667509,1.5082154854837007
+M1: context + all 4 shot features,opponent_rest_days,with team/opponent FE + venue,0.339594979508105,1.5142222862799584
+M1: context + all 4 shot features,three_point_attempt_rate,with team/opponent FE + venue,0.3778295475564003,1.6072765848530084
+M1: context + all 4 shot features,active_players,with team/opponent FE + venue,0.7365063123558766,3.7951573297293093
+M1: context + all 4 shot features,hhi_deviation_train,with team/opponent FE + venue,0.9176599937038834,12.144764677376068
+M1: context + all 4 shot features,top1_fga_share,with team/opponent FE + venue,0.8533014074394443,6.816697982887668
+M1: context + all 4 shot features,top2_fga_share,with team/opponent FE + venue,0.9291222099644036,14.108792041876283
+M1: context + all 4 shot features,n_shooters,with team/opponent FE + venue,0.8060927390670329,5.157104459052185
+M2: context + filtered shot features,rest_days,with team/opponent FE + venue,0.33672333493913853,1.5076664877215924
+M2: context + filtered shot features,opponent_rest_days,with team/opponent FE + venue,0.3394414896515917,1.5138704359021202
+M2: context + filtered shot features,three_point_attempt_rate,with team/opponent FE + venue,0.37775161007399594,1.6070752712094876
+M2: context + filtered shot features,active_players,with team/opponent FE + venue,0.7364793814830652,3.7947694781072188
+M2: context + filtered shot features,hhi_deviation_train,with team/opponent FE + venue,0.8434957451809975,6.389602641516053
+M2: context + filtered shot features,top1_fga_share,with team/opponent FE + venue,0.8120505961008447,5.320580854497163
+M2: context + filtered shot features,n_shooters,with team/opponent FE + venue,0.7997588283001265,4.993977969220161
+M2: context + filtered shot features,rest_days,numeric predictors only,0.3203469285413735,1.4713388962605085
+M2: context + filtered shot features,opponent_rest_days,numeric predictors only,0.3237386114965627,1.478718165786449
+M2: context + filtered shot features,three_point_attempt_rate,numeric predictors only,0.009090958916908365,1.0091743626710397
+M2: context + filtered shot features,active_players,numeric predictors only,0.7072831150291411,3.416270298515762
+M2: context + filtered shot features,hhi_deviation_train,numeric predictors only,0.7346051202551742,3.7679702071173673
+M2: context + filtered shot features,top1_fga_share,numeric predictors only,0.6252397675676336,2.6683727713304575
+M2: context + filtered shot features,n_shooters,numeric predictors only,0.7557719790941485,4.094534264704599

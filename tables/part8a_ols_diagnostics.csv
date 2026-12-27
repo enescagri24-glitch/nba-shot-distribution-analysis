@@ -1,0 +1,36 @@
+diagnostic,value,model
+n observations,1942.0,M1
+columns incl. intercept,69.0,M1
+design rank,69.0,M1
+"R2 (in-sample, full training)",0.1743485573298802,M1
+adjusted R2,0.14437295770277492,M1
+residual SD (sqrt of MSE resid),10.94965888772523,M1
+studentized residual skewness,-0.1061319272266733,M1
+studentized residual excess kurtosis,0.010342127377514387,M1
+share |studentized residual| > 3,0.003604531410916581,M1
+Breusch-Pagan LM (information only),150.93377464475577,M1
+Breusch-Pagan p (information only),3.124798461208656e-08,M1
+"residual SD, lowest fitted quintile",9.808123910885964,M1
+"residual SD, highest fitted quintile",11.072794649752183,M1
+same-game residual correlation (two rows of a game),0.1386302613666425,M1
+mean leverage (p/n),0.03553038105046344,M1
+max leverage,0.1371944536169213,M1
+rows with leverage > 2p/n,12.0,M1
+max Cook's distance,0.005828330295323723,M1
+rows with Cook's distance > 4/n (flag only),98.0,M1
+VIF rest_days (with FE + venue),1.5082154854837007,M1
+VIF opponent_rest_days (with FE + venue),1.5142222862799586,M1
+VIF three_point_attempt_rate (with FE + venue),1.6072765848530077,M1
+VIF active_players (with FE + venue),3.7951573297293093,M1
+VIF hhi_deviation (with FE + venue),12.144764677376068,M1
+VIF top1_fga_share (with FE + venue),6.816697982887668,M1
+VIF top2_fga_share (with FE + venue),14.108792041876283,M1
+VIF n_shooters (with FE + venue),5.157104459052185,M1
+max |mean residual| over values of rest_days with >= 30 rows (ORtg points),1.0915345006869275,M1
+max |mean residual| over values of opponent_rest_days with >= 30 rows (ORtg points),2.5308609883020696,M1
+max |LOWESS of residuals| within 5-95% of three_point_attempt_rate (ORtg points),0.8281339379747376,M1
+max |mean residual| over values of active_players with >= 30 rows (ORtg points),2.9837842480918155,M1
+max |LOWESS of residuals| within 5-95% of hhi_deviation (ORtg points),1.7670409405763485,M1
+max |LOWESS of residuals| within 5-95% of top1_fga_share (ORtg points),1.4118476276535925,M1
+max |LOWESS of residuals| within 5-95% of top2_fga_share (ORtg points),1.1002057715973657,M1
+max |mean residual| over values of n_shooters with >= 30 rows (ORtg points),1.0176885345495579,M1

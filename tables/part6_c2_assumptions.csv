@@ -1,0 +1,6 @@
+assumption,how,evidence,implication,action
+Correct pairing,exactly one Home and one Away row per game_id,966 complete pairs; 5 Undetermined games excluded,paired structure valid,none
+Continuous paired differences,D_g = Home ORtg - Away ORtg,966 distinct values among 966,continuous,none
+Distribution of D (not of the two margins),"histogram, Q-Q plot, skewness, kurtosis, trimmed mean","skewness -0.006, excess kurtosis -0.020; mean +1.82 vs 5% trimmed mean +1.81","approximately symmetric, close to normal; with 966 games the t reference for the mean is reasonable",Wilcoxon not triggered by the pre-specified rule
+Extreme / influential differences,quantiles and trimmed mean,"min -50.4, max +61.5; trimmed mean close to the mean",no small set of games drives the mean,none
+Independence of games,structural review,the same franchises recur across games and match-ups repeat,classic paired t-test treats games as independent; its SE may be too small or too large,dyadic shared-team sandwich used as the principal inference

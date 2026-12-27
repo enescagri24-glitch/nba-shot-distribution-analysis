@@ -1,0 +1,20 @@
+check,status,detail
+split: 971 training games / 1942 rows,PASS,
+split: 243 test games / 486 rows,PASS,
+split: no shared game ids,PASS,
+split: both rows of every game in one set (2 rows per game),PASS,
+"split: no duplicated (game_id, team_id) keys",PASS,
+split: covers exactly the 2428 model-eligible rows (none excluded unnecessarily),PASS,
+training rows complete for all model inputs,PASS,
+locked hyperparameters read exactly (not rounded),PASS,"{'M4': (316.22776601683796, None), 'M5': (0.1, None), 'M6': (0.31622776601683794, 0.1)}"
+"test rows: 486, all teams and opponents seen in training",PASS,"['Away', 'Home']"
+test rows complete for all model inputs,PASS,
+HHI deviation of applied rows uses TRAINING team means,PASS,
+"M2 retained set = expected (HHI dev, top-1, n shooters)",PASS,"['hhi_deviation', 'top1_fga_share', 'n_shooters']"
+M3 retained components = 2 (Part 7: 93.8 %),PASS,"k = 2, cumulative = 0.9378"
+M0 and M1 differ only in the 4 shot columns,PASS,
+M1 OLS coefficients reproduce Part 8A (full-training fit),PASS,
+M4-M6 standardized coefficients reproduce Part 8A (full-training fit),PASS,
+"no convergence warnings, no zero-variance columns",PASS,
+one finite prediction per model per applied row,PASS,
+"frozen table: 486 rows, identical test ids for all models, observed outcome attached",PASS,

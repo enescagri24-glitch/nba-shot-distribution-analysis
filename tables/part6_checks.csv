@@ -1,0 +1,24 @@
+check,status,detail
+training sample 971 games / 1942 rows / 30 teams,PASS,
+no training game id in test ids (ids only),PASS,test games 243
+training-only centring: every team mean of hhi_deviation_train = 0,PASS,
+"consistency with Part 5: Pearson r(hhi_deviation_train, est_ortg)",PASS,-0.000484 vs -0.000484
+HHI scaling: hhi_dev_001 = 100 * hhi_deviation_train,PASS,
+venue levels in C1 sample,PASS,"{'Away': 966, 'Home': 966, 'Undetermined': 10}"
+dyadic: aggregate formula = direct shared-team double sum (focal variance),PASS,"aggregate 2.00009458e-02, direct 2.00009458e-02"
+dyadic: full covariance matrix equals direct calculation,PASS,
+dyadic weight matrix includes all same-game pairs,PASS,
+"dyadic weight matrix includes cross-role pairs (team as focal in one row, opponent in another)",PASS,cross-role pairs 126084
+design matrix full column rank,PASS,rank 64 / columns 64
+focal dyadic variance finite and positive,PASS,
+dyadic covariance symmetric,PASS,
+full dyadic covariance positive semi-definite,FLAG,"min eigenvalue -1.291e+01, max 2.447e+01, negative eigenvalues 42; negative diagonal variances 21 (all fixed-effect terms: True)"
+all substantive (non-FE) dyadic variances positive,PASS,venue[T.Home]: 0.0889; venue[T.Undetermined]: 3.5336; hhi_dev_001: 0.0200; rest_days: 0.0640; opponent_rest_days: 0.1129
+dyadic covariance block of the substantive (non-FE) coefficients positive definite,FLAG,"eigenvalues [-0.0553, 0.0162, 0.0312, 0.1457, 3.6816]"
+identical OLS coefficient across covariance specifications,PASS,
+game-cluster SE reproduces statsmodels CR1 (G/(G-1))((n-1)/(n-k)),PASS,df_resid_inference 970
+C2 pairing: every venue-identified training game has exactly one Home and one Away row,PASS,966 pairs
+C2 reproduces the Part 5 mean Home-Away difference,PASS,1.815738
+C2 dyadic: aggregate = direct shared-team double sum,PASS,
+C3 team-mean correlation equals the saved Part 5 value,PASS,0.583202
+focal dyadic SE stable when one franchise is left out (all positive),PASS,LOFO dyadic SE range 0.0983-0.1664 (full sample 0.1414)

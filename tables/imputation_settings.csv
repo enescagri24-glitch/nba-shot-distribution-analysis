@@ -1,0 +1,11 @@
+item,setting
+cross-validation,GroupKFold(n_splits=5) grouped by game_id (both team rows of a game always in the same fold); training rows only (1942)
+features given to every imputer,"hhi, top1_fga_share, top2_fga_share, n_shooters, active_players, three_point_attempt_rate, assist_per_fga, offensive_rebound_rate (the same 8 variables for all methods); no dependent variable, no identifiers, no categorical, no test rows"
+median,column medians of the training part of the fold (observed cells only)
+knn,"StandardScaler (fit on training part of the fold, NaN ignored) -> KNNImputer(n_neighbors=5, weights='uniform', metric='nan_euclidean') -> inverse scaling; scaling is needed because nan_euclidean distance is dominated by large-scale variables otherwise"
+iterative,"StandardScaler -> IterativeImputer(estimator=BayesianRidge(), max_iter=10, tol=1e-3, initial_strategy='median', imputation_order='ascending', sample_posterior=False, random_state=411) -> inverse scaling; no min/max clipping"
+evaluation cells,only the artificially masked cells of the validation part of each fold; every masked cell is scored exactly once (out-of-fold)
+standardized RMSE,RMSE divided by the SD of the complete original training variable (ddof=1); only standardized values are averaged across variables
+invalid predictions,"reported in imputation_bound_checks.csv, never corrected or clipped"
+hyper-parameters,no search: k=5 and BayesianRidge/10 iterations are conventional defaults chosen before looking at results
+replicates,seeds 412-416: independent masks of the same size (777 cells) with the identical protocol; seed 411 is the primary mask

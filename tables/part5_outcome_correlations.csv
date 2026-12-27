@@ -1,0 +1,12 @@
+variable,n,pearson_r,spearman_rho,group
+hhi,1942,0.06984523698063899,0.05916721801672346,alternative shot distribution
+hhi_deviation_train,1942,-0.00048400392077886184,-0.006914703190118536,primary
+top1_fga_share,1942,0.07772974608130663,0.06063247251990384,alternative shot distribution
+top2_fga_share,1942,0.07238589415272387,0.057864233338179416,alternative shot distribution
+n_shooters,1942,0.05214194028593988,0.031165695980689877,alternative shot distribution
+active_players,1942,0.07538545326209058,0.07026284177271128,context / playing style
+three_point_attempt_rate,1942,0.05618953553161657,0.05155591053037642,context / playing style
+rest_days,1942,-0.0109309090727332,0.01160561777556154,context / playing style
+opponent_rest_days,1942,-0.04259462972590603,-0.0317066802273799,context / playing style
+assist_per_fga,1942,0.5634426081362646,0.549568575222329,sensitivity only (coupling)
+offensive_rebound_rate,1942,0.24311825004356657,0.22199649141083913,sensitivity only (coupling)

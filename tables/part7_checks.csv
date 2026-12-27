@@ -1,0 +1,20 @@
+check,status,detail
+training sample 971 games / 1942 rows / 30 teams,PASS,
+no training game id among test ids (ids only),PASS,
+training-only centring (team means of hhi_deviation_train = 0),PASS,
+all candidate and context inputs complete,PASS,
+both rows of every training game present (game_id grouping preserved),PASS,
+filter is deterministic (re-run gives same retained set),PASS,
+explained variance ratios sum to 1,PASS,1.000000000000
+eigenvectors orthonormal (V'V = I),PASS,
+component scores uncorrelated,PASS,max |off-diagonal r| 3.3e-15
+scores reconstruct standardized inputs (Z = scores V'),PASS,
+standardized inputs have mean 0 and population variance 1,PASS,
+loadings equal direct variable-score correlations,PASS,
+"eigen-decomposition agrees with sklearn PCA (ratios, |components|)",PASS,
+cumulative-variance retention rule applied as pre-specified (90%),PASS,"k = 2, cumulative 0.9378"
+outcome est_ortg not used in any transformation,PASS,
+worked example reproduces PC1 score,PASS,
+t-SNE reproducible with fixed seed (same settings -> same embedding),PASS,
+seed-stability check (seed 412 vs 411),INFO,"embeddings identical = True; init=pca is deterministic here, so the check is uninformative about seed sensitivity"
+row identities consistent across embeddings (same row order and count),PASS,

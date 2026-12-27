@@ -1,0 +1,5 @@
+order,variable,decision,conflicting_variable,correlation,threshold,max_abs_r_with_retained,reason
+1,hhi_deviation_train,retained,,,0.9,,primary research variable (always retained)
+2,top1_fga_share,retained,,,0.9,0.7688137042753442,|r| < 0.90 with every previously retained variable
+3,top2_fga_share,excluded (redundant),top1_fga_share,0.9115443188478172,0.9,0.9115443188478172,"|r| = 0.912 >= 0.90 with retained top1_fga_share; redundancy filter, not a significance test"
+4,n_shooters,retained,,,0.9,0.6066001058322386,|r| < 0.90 with every previously retained variable
